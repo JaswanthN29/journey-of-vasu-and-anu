@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <title>Journey of Vasu and Anu | Interactive Story Book</title>
-  <meta name="description" content="An interactive 4-part digital book celebrating the journey of Vasu and Anu with rich typography, theme modes, page flip sound effects, and audio narration.">
+  <title>Journey of Vasu and Anu</title>
+  <meta name="description" content="An interactive 4-part digital book celebrating the journey of Vasu and Anu.">
   <meta name="theme-color" content="#171512">
   <!-- Mobile App Manifest & Apple Touch Options -->
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,114 +13,21 @@
 </head>
 <body>
 
-  <!-- Floating Settings Toggle Button (Only element shown for menu controls) -->
-  <button class="menu-toggle-btn" id="menuToggleBtn" aria-label="Toggle Reader Controls" title="Reader Controls">
-    <span class="icon">⚙️</span>
-  </button>
-
-  <!-- Collapsible Reader Toolbar (Hidden by default) -->
-  <nav class="toolbar" id="mainToolbar" aria-label="Book Reader Controls">
-    <button class="toolbar-btn" id="tocBtn" aria-label="Table of Contents" title="Table of Contents">
-      <span class="icon">📚</span> <span class="btn-label">Contents</span>
-    </button>
-    
-    <div class="divider"></div>
-
-    <button class="toolbar-btn" id="themeBtn" aria-label="Change Theme" title="Change Theme">
-      <span class="icon">📜</span> <span class="btn-label">Sepia</span>
-    </button>
-
-    <div class="font-controls">
-      <button class="toolbar-btn font-btn" id="fontMinusBtn" aria-label="Decrease Font Size" title="Smaller Text">A-</button>
-      <button class="toolbar-btn font-btn" id="fontPlusBtn" aria-label="Increase Font Size" title="Larger Text">A+</button>
-    </div>
-
-    <div class="divider"></div>
-
-    <button class="toolbar-btn" id="ttsBtn" aria-label="Narrate Chapter" title="Listen to Narration">
-      <span class="icon">🎧</span> <span class="btn-label">Listen</span>
-    </button>
-
-    <button class="toolbar-btn active" id="soundBtn" aria-label="Toggle Page Flip Sound" title="Sound Effects">
-      <span class="icon">🔊</span> <span class="btn-label">Sound</span>
-    </button>
-
-    <div class="divider"></div>
-
-    <button class="toolbar-btn" id="shareBtn" aria-label="Share & GitHub Pages Info" title="Share & Host Info">
-      <span class="icon">🚀</span> <span class="btn-label">Share</span>
-    </button>
-
-    <button class="close-menu-btn" id="closeMenuBtn" aria-label="Hide Controls" title="Hide Controls">✕</button>
-  </nav>
-
   <!-- 3D Book Stage Container -->
   <main class="stage">
     <article class="book" id="bookContainer">
       <!-- Dynamic pages rendered by app.js -->
     </article>
 
-    <!-- Invisible Left/Right Page Tap Zones for Easy Tap Navigation -->
-    <div class="tap-zone tap-left" id="tapLeft" title="Previous Page"></div>
-    <div class="tap-zone tap-right" id="tapRight" title="Next Page"></div>
+    <!-- Invisible Left/Right Page Tap Zones -->
+    <div class="tap-zone tap-left" id="tapLeft" title="Previous Page (Tap/Click Left)"></div>
+    <div class="tap-zone tap-right" id="tapRight" title="Next Page (Tap/Click Right)"></div>
 
     <!-- Mobile Swipe Hint Overlay -->
     <div class="mobile-swipe-hint" id="swipeHint">
-      <span>👈 Swipe or tap sides to turn pages 👉</span>
+      <span>👈 Tap or swipe sides to turn pages 👉</span>
     </div>
   </main>
-
-  <!-- Bottom Page Turn Control Bar (Hidden by default, toggled via menu or hover) -->
-  <footer class="nav-controls hidden" id="navControls">
-    <button class="nav-btn" id="prevBtn" aria-label="Previous Page" title="Previous Page">
-      ❮
-    </button>
-
-    <div class="page-indicator-container">
-      <div class="page-indicator" id="pageIndicator">COVER</div>
-      <div class="progress-dots" id="progressDots"></div>
-    </div>
-
-    <button class="nav-btn" id="nextBtn" aria-label="Next Page" title="Next Page">
-      ❯
-    </button>
-  </footer>
-
-  <!-- Table of Contents Modal -->
-  <div class="modal" id="tocModal" role="dialog" aria-labelledby="tocModalTitle" aria-hidden="true">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 class="modal-title" id="tocModalTitle">Table of Contents</h3>
-        <button class="close-btn" id="closeTocBtn" aria-label="Close Modal">✕</button>
-      </div>
-      <ul class="toc-list" id="tocList">
-        <!-- Generated dynamically -->
-      </ul>
-    </div>
-  </div>
-
-  <!-- Share & GitHub Pages Guide Modal -->
-  <div class="modal" id="shareModal" role="dialog" aria-labelledby="shareModalTitle" aria-hidden="true">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 class="modal-title" id="shareModalTitle">Share & Host Your Book</h3>
-        <button class="close-btn" id="closeShareBtn" aria-label="Close Modal">✕</button>
-      </div>
-      
-      <p style="margin-bottom: 16px; font-size: 0.95rem; line-height: 1.6;">
-        You can share this digital book with anyone! Hosted for <strong>FREE on GitHub Pages</strong>.
-      </p>
-
-      <div class="github-share-box">
-        <strong>📌 GitHub Pages Link:</strong><br>
-        <a href="https://jaswanthn29.github.io/journey-of-vasu-and-anu/" target="_blank" style="color: var(--accent-gold); font-weight: bold;">https://jaswanthn29.github.io/journey-of-vasu-and-anu/</a>
-      </div>
-
-      <div style="margin-top: 24px; text-align: center;">
-        <button class="btn-open-book" id="copyUrlBtn">📋 Copy Web Address</button>
-      </div>
-    </div>
-  </div>
 
   <!-- Scripts -->
   <script src="story.js"></script>
