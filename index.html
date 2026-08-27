@@ -13,7 +13,12 @@
 </head>
 <body>
 
-  <!-- Floating Glassmorphic Reader Toolbar -->
+  <!-- Floating Settings Toggle Button (Shown when menu is hidden) -->
+  <button class="menu-toggle-btn" id="menuToggleBtn" aria-label="Toggle Reader Menu" title="Reader Controls">
+    <span class="icon">⚙️</span> <span class="toggle-text">Menu</span>
+  </button>
+
+  <!-- Collapsible Floating Reader Toolbar (Hidden by default) -->
   <nav class="toolbar" id="mainToolbar" aria-label="Book Reader Controls">
     <button class="toolbar-btn" id="tocBtn" aria-label="Table of Contents" title="Table of Contents">
       <span class="icon">📚</span> <span class="btn-label">Contents</span>
@@ -45,6 +50,8 @@
     <button class="toolbar-btn" id="shareBtn" aria-label="Share & GitHub Pages Info" title="Share & Host Info">
       <span class="icon">🚀</span> <span class="btn-label">Share</span>
     </button>
+
+    <button class="close-menu-btn" id="closeMenuBtn" aria-label="Hide Menu" title="Hide Menu">✕</button>
   </nav>
 
   <!-- 3D Book Stage Container -->
@@ -96,16 +103,12 @@
       </div>
       
       <p style="margin-bottom: 16px; font-size: 0.95rem; line-height: 1.6;">
-        You can share this digital book with anyone! Because this app is built purely with HTML, CSS, and JS, it can be hosted for <strong>FREE on GitHub Pages</strong> in 2 quick steps.
+        You can share this digital book with anyone! Hosted for <strong>FREE on GitHub Pages</strong>.
       </p>
 
       <div class="github-share-box">
-        <strong>📌 How to Host on GitHub Pages:</strong>
-        <ol style="margin-left: 20px; margin-top: 8px; line-height: 1.8;">
-          <li>Create a new repository on GitHub (e.g. <code>journey-of-vasu-and-anu</code>).</li>
-          <li>Upload these files (<code>index.html</code>, <code>styles.css</code>, <code>app.js</code>, <code>story.js</code>, <code>images/</code>).</li>
-          <li>Go to Repository <strong>Settings ➔ Pages</strong> and select <strong>main branch</strong>. Click Save!</li>
-        </ol>
+        <strong>📌 GitHub Pages Link:</strong><br>
+        <a href="https://jaswanthn29.github.io/journey-of-vasu-and-anu/" target="_blank" style="color: var(--accent-gold); font-weight: bold;">https://jaswanthn29.github.io/journey-of-vasu-and-anu/</a>
       </div>
 
       <div style="margin-top: 24px; text-align: center;">

@@ -28,6 +28,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const progressDots = document.getElementById('progressDots');
   const swipeHint = document.getElementById('swipeHint');
 
+  const menuToggleBtn = document.getElementById('menuToggleBtn');
+  const mainToolbar = document.getElementById('mainToolbar');
+  const closeMenuBtn = document.getElementById('closeMenuBtn');
+
   const themeBtn = document.getElementById('themeBtn');
   const fontPlusBtn = document.getElementById('fontPlusBtn');
   const fontMinusBtn = document.getElementById('fontMinusBtn');
@@ -41,6 +45,32 @@ document.addEventListener('DOMContentLoaded', () => {
   const closeTocBtn = document.getElementById('closeTocBtn');
   const closeShareBtn = document.getElementById('closeShareBtn');
   const tocList = document.getElementById('tocList');
+
+  // --- Collapsible Reader Menu Toggle ---
+  function toggleMenu() {
+    mainToolbar.classList.toggle('open');
+  }
+
+  function closeMenu() {
+    mainToolbar.classList.remove('open');
+  }
+
+  menuToggleBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleMenu();
+  });
+
+  closeMenuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    closeMenu();
+  });
+
+  // Close menu if user clicks outside of it
+  document.addEventListener('click', (e) => {
+    if (!mainToolbar.contains(e.target) && e.target !== menuToggleBtn) {
+      closeMenu();
+    }
+  });
 
   // --- Web Audio API Page Flip Sound Synthesizer ---
   let audioCtx = null;
@@ -63,8 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
         audioCtx.resume();
       }
 
-      // Generate soft white noise buffer for realistic paper slide/rustle
-      const bufferSize = audioCtx.sampleRate * 0.14; // 140ms
+      const bufferSize = audioCtx.sampleRate * 0.14;
       const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
       const data = buffer.getChannelData(0);
       for (let i = 0; i < bufferSize; i++) {
@@ -186,14 +215,15 @@ document.addEventListener('DOMContentLoaded', () => {
   function goToPage(index) {
     if (index < 0 || index >= totalPages) return;
 
-    stopTTS(); // Stop audio narration on page switch
+    stopTTS();
+    closeMenu(); // Auto close menu on page turn
 
     const pages = document.querySelectorAll('.page');
     pages.forEach((p, idx) => {
       p.classList.remove('active');
       if (idx === index) {
         p.classList.add('active');
-        p.scrollTop = 0; // Reset scroll position to top
+        p.scrollTop = 0;
       }
     });
 
@@ -202,7 +232,6 @@ document.addEventListener('DOMContentLoaded', () => {
     updateUIControls();
     localStorage.setItem('book_bookmark_page', currentPageIndex);
 
-    // Hide mobile swipe hint once user moves past page 0
     if (currentPageIndex > 0 && !hasSwipedBefore) {
       hasSwipedBefore = true;
       localStorage.setItem('book_has_swiped', 'true');
@@ -220,13 +249,11 @@ document.addEventListener('DOMContentLoaded', () => {
       pageIndicator.textContent = `PART ${currentPageIndex} OF ${story.parts.length}`;
     }
 
-    // Update Progress Dots
     const dots = document.querySelectorAll('.progress-dots .dot');
     dots.forEach((dot, idx) => {
       dot.classList.toggle('active', idx === currentPageIndex);
     });
 
-    // Update active state in Table of Contents
     const tocItems = document.querySelectorAll('.toc-item');
     tocItems.forEach((item, idx) => {
       item.classList.toggle('active', idx === currentPageIndex);
@@ -297,7 +324,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function startTTS() {
     if (currentPageIndex === 0) {
-      goToPage(1); // Advance to Part 1 if on cover
+      goToPage(1);
     }
 
     const currentPart = story.parts[currentPageIndex - 1];
@@ -319,7 +346,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     currentUtterance.onend = () => {
       stopTTS();
-      // Auto advance to next page if available
       if (currentPageIndex < totalPages - 1) {
         goToPage(currentPageIndex + 1);
         startTTS();
@@ -347,6 +373,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- Modal Helpers ---
   function openModal(modal) {
+    closeMenu();
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
   }
@@ -369,7 +396,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- Copy Link & Share ---
   document.getElementById('copyUrlBtn').addEventListener('click', () => {
-    const url = window.location.href;
+    const url = 'https://jaswanthn29.github.io/journey-of-vasu-and-anu/';
     navigator.clipboard.writeText(url).then(() => {
       const btn = document.getElementById('copyUrlBtn');
       const origText = btn.textContent;
@@ -385,6 +412,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (e.key === 'ArrowLeft') {
       goToPage(currentPageIndex - 1);
     } else if (e.key === 'Escape') {
+      closeMenu();
       closeModal(tocModal);
       closeModal(shareModal);
     }
@@ -411,12 +439,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const diffX = touchEndX - touchStartX;
     const diffY = touchEndY - touchStartY;
 
-    // Ensure horizontal gesture intent (X movement greater than Y movement)
     if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 40) {
       if (diffX < 0) {
-        goToPage(currentPageIndex + 1); // Swipe left = Next page
+        goToPage(currentPageIndex + 1);
       } else {
-        goToPage(currentPageIndex - 1); // Swipe right = Prev page
+        goToPage(currentPageIndex - 1);
       }
     }
   }
@@ -429,7 +456,6 @@ document.addEventListener('DOMContentLoaded', () => {
   applyTheme(currentTheme);
   applyFontSize(currentFontSize);
 
-  // Restore bookmarked page or default to Cover (0)
   const savedPage = parseInt(localStorage.getItem('book_bookmark_page'), 10);
   if (!isNaN(savedPage) && savedPage >= 0 && savedPage < totalPages) {
     goToPage(savedPage);
