@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Interactive Story Book - Mobile & Desktop Stylesheet
+   Interactive Story Book - Minimalist Distraction-Free Stylesheet
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
@@ -23,9 +23,8 @@
   --font-body: 'Lora', Georgia, serif;
   --font-ui: 'Inter', sans-serif;
   --font-size-base: clamp(1rem, 2.5vw, 1.18rem);
-  --line-height: 1.8;
+  --line-height: 1.85;
   --book-max-width: 960px;
-  --book-height: 680px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
@@ -60,7 +59,7 @@
   --shadow-color: rgba(0, 0, 0, 0.8);
 }
 
-/* --- Global Reset & Touch Behavior --- */
+/* --- Global Reset --- */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -83,61 +82,60 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  padding: calc(12px + var(--safe-top)) 16px calc(16px + var(--safe-bottom));
+  justify-content: center;
+  padding: calc(8px + var(--safe-top)) 12px calc(12px + var(--safe-bottom));
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* --- Floating Menu Toggle Button (Shows when toolbar is hidden) --- */
+/* --- Single Floating Settings Toggle Icon --- */
 .menu-toggle-btn {
   position: fixed;
-  top: calc(14px + var(--safe-top));
-  right: 20px;
-  z-index: 99;
+  top: calc(16px + var(--safe-top));
+  right: 16px;
+  z-index: 120;
   background: rgba(20, 20, 25, 0.82);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: #fff;
-  padding: 8px 16px;
-  border-radius: 30px;
-  font-family: var(--font-ui);
-  font-size: 0.88rem;
-  font-weight: 600;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.1rem;
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
   transition: all 0.25s ease;
 }
 
 .menu-toggle-btn:hover, .menu-toggle-btn:active {
   background: var(--accent-gold);
-  transform: translateY(-1px) scale(1.04);
+  transform: scale(1.08);
 }
 
 /* --- Collapsible Header Toolbar (Hidden by default) --- */
 .toolbar {
   position: fixed;
-  top: calc(12px + var(--safe-top));
+  top: calc(16px + var(--safe-top));
   left: 50%;
-  transform: translate(-50%, -120px);
+  transform: translate(-50%, -150px);
   opacity: 0;
   pointer-events: none;
-  z-index: 100;
+  z-index: 150;
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgba(20, 20, 25, 0.92);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(20, 20, 25, 0.95);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   padding: 6px 14px;
   border-radius: 40px;
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.7);
   max-width: 95vw;
   overflow-x: auto;
   scrollbar-width: none;
@@ -184,7 +182,7 @@ body {
 }
 
 .close-menu-btn {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.15);
   border: none;
   color: #fff;
   width: 28px;
@@ -201,7 +199,7 @@ body {
 }
 
 .close-menu-btn:hover {
-  background: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.3);
   transform: scale(1.1);
 }
 
@@ -228,9 +226,8 @@ body {
   perspective: 2000px;
   width: 100%;
   max-width: var(--book-max-width);
-  height: clamp(480px, calc(100dvh - 120px), 740px);
-  margin-top: 30px;
-  margin-bottom: 20px;
+  height: clamp(520px, calc(100dvh - 50px), 780px);
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -272,16 +269,72 @@ body {
   pointer-events: none;
 }
 
+/* --- Side Tap Zones for Easy Tap Navigation --- */
+.tap-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 15%;
+  z-index: 50;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.25s ease, background 0.25s ease;
+}
+
+.tap-left {
+  left: 0;
+  border-radius: 12px 0 0 12px;
+}
+
+.tap-right {
+  right: 0;
+  border-radius: 0 12px 12px 0;
+}
+
+.tap-zone::after {
+  font-size: 1.8rem;
+  color: var(--accent-gold);
+  text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+  transition: transform 0.2s ease;
+}
+
+.tap-left::after {
+  content: '❮';
+}
+
+.tap-right::after {
+  content: '❯';
+}
+
+.tap-zone:hover {
+  opacity: 0.7;
+  background: linear-gradient(90deg, rgba(200, 150, 62, 0.15), transparent);
+}
+
+.tap-right:hover {
+  background: linear-gradient(-90deg, rgba(200, 150, 62, 0.15), transparent);
+}
+
 /* Mobile Swipe Hint */
 .mobile-swipe-hint {
   position: absolute;
-  bottom: -24px;
-  font-size: 0.78rem;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.76rem;
   color: var(--text-muted);
-  opacity: 0.75;
+  opacity: 0.65;
   letter-spacing: 0.5px;
   pointer-events: none;
+  z-index: 60;
   transition: opacity 0.4s ease;
+  background: rgba(0,0,0,0.3);
+  padding: 4px 12px;
+  border-radius: 20px;
+  backdrop-filter: blur(6px);
 }
 
 /* --- Pages View --- */
@@ -293,7 +346,7 @@ body {
   height: 100%;
   display: none;
   opacity: 0;
-  padding: 40px 48px;
+  padding: 40px 54px;
   transition: opacity 0.35s ease, transform 0.35s ease;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
@@ -475,19 +528,28 @@ body {
   color: var(--text-muted);
 }
 
-/* --- Page Navigation Controls --- */
+/* --- Bottom Navigation Controls (Hidden by default, shown when menu is open) --- */
 .nav-controls {
+  position: fixed;
+  bottom: calc(16px + var(--safe-bottom));
+  left: 50%;
+  transform: translate(-50%, 0);
+  z-index: 110;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 20px;
-  width: 100%;
+  width: 90%;
   max-width: 480px;
-  margin-top: 10px;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.nav-controls.hidden {
+  display: none !important;
 }
 
 .nav-btn {
-  background: rgba(20, 20, 25, 0.82);
+  background: rgba(20, 20, 25, 0.88);
   backdrop-filter: blur(12px);
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -519,6 +581,11 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 4px;
+  background: rgba(20, 20, 25, 0.88);
+  backdrop-filter: blur(12px);
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .page-indicator {
@@ -661,14 +728,15 @@ body {
 /* --- Mobile Specific Breakpoints (< 640px) --- */
 @media (max-width: 640px) {
   body {
-    padding: calc(8px + var(--safe-top)) 10px calc(12px + var(--safe-bottom));
+    padding: calc(4px + var(--safe-top)) 6px calc(6px + var(--safe-bottom));
   }
 
   .menu-toggle-btn {
     top: calc(10px + var(--safe-top));
-    right: 12px;
-    padding: 6px 12px;
-    font-size: 0.82rem;
+    right: 10px;
+    width: 38px;
+    height: 38px;
+    font-size: 0.95rem;
   }
   
   .toolbar {
@@ -691,9 +759,7 @@ body {
   }
 
   .stage {
-    height: calc(100dvh - 120px);
-    margin-top: 25px;
-    margin-bottom: 10px;
+    height: calc(100dvh - 20px);
   }
 
   .book {
@@ -706,21 +772,21 @@ body {
   }
 
   .page {
-    padding: 24px 18px;
+    padding: 20px 14px;
   }
 
   .cover-page {
     border-width: 6px;
-    padding: 24px 16px;
+    padding: 20px 14px;
   }
 
   .part-header {
-    margin-bottom: 20px;
-    padding-bottom: 14px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
   }
 
   .story-quote-box {
-    margin: 20px 0;
-    padding: 12px 14px;
+    margin: 18px 0;
+    padding: 10px 12px;
   }
 }

@@ -13,12 +13,12 @@
 </head>
 <body>
 
-  <!-- Floating Settings Toggle Button (Shown when menu is hidden) -->
-  <button class="menu-toggle-btn" id="menuToggleBtn" aria-label="Toggle Reader Menu" title="Reader Controls">
-    <span class="icon">⚙️</span> <span class="toggle-text">Menu</span>
+  <!-- Floating Settings Toggle Button (Only element shown for menu controls) -->
+  <button class="menu-toggle-btn" id="menuToggleBtn" aria-label="Toggle Reader Controls" title="Reader Controls">
+    <span class="icon">⚙️</span>
   </button>
 
-  <!-- Collapsible Floating Reader Toolbar (Hidden by default) -->
+  <!-- Collapsible Reader Toolbar (Hidden by default) -->
   <nav class="toolbar" id="mainToolbar" aria-label="Book Reader Controls">
     <button class="toolbar-btn" id="tocBtn" aria-label="Table of Contents" title="Table of Contents">
       <span class="icon">📚</span> <span class="btn-label">Contents</span>
@@ -51,7 +51,7 @@
       <span class="icon">🚀</span> <span class="btn-label">Share</span>
     </button>
 
-    <button class="close-menu-btn" id="closeMenuBtn" aria-label="Hide Menu" title="Hide Menu">✕</button>
+    <button class="close-menu-btn" id="closeMenuBtn" aria-label="Hide Controls" title="Hide Controls">✕</button>
   </nav>
 
   <!-- 3D Book Stage Container -->
@@ -59,14 +59,19 @@
     <article class="book" id="bookContainer">
       <!-- Dynamic pages rendered by app.js -->
     </article>
+
+    <!-- Invisible Left/Right Page Tap Zones for Easy Tap Navigation -->
+    <div class="tap-zone tap-left" id="tapLeft" title="Previous Page"></div>
+    <div class="tap-zone tap-right" id="tapRight" title="Next Page"></div>
+
     <!-- Mobile Swipe Hint Overlay -->
     <div class="mobile-swipe-hint" id="swipeHint">
-      <span>👈 Swipe pages left/right to turn 👉</span>
+      <span>👈 Swipe or tap sides to turn pages 👉</span>
     </div>
   </main>
 
-  <!-- Bottom Page Turn Control Bar -->
-  <footer class="nav-controls" id="navControls">
+  <!-- Bottom Page Turn Control Bar (Hidden by default, toggled via menu or hover) -->
+  <footer class="nav-controls hidden" id="navControls">
     <button class="nav-btn" id="prevBtn" aria-label="Previous Page" title="Previous Page">
       ❮
     </button>

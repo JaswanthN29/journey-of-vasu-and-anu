@@ -1,5 +1,5 @@
 /**
- * Interactive Book Application Engine (Mobile & Desktop Optimized)
+ * Interactive Book Application Engine (Minimalist Distraction-Free Edition)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- DOM Elements ---
   const bookElement = document.getElementById('bookContainer');
+  const navControls = document.getElementById('navControls');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
   const pageIndicator = document.getElementById('pageIndicator');
@@ -31,6 +32,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const menuToggleBtn = document.getElementById('menuToggleBtn');
   const mainToolbar = document.getElementById('mainToolbar');
   const closeMenuBtn = document.getElementById('closeMenuBtn');
+
+  const tapLeft = document.getElementById('tapLeft');
+  const tapRight = document.getElementById('tapRight');
 
   const themeBtn = document.getElementById('themeBtn');
   const fontPlusBtn = document.getElementById('fontPlusBtn');
@@ -46,29 +50,43 @@ document.addEventListener('DOMContentLoaded', () => {
   const closeShareBtn = document.getElementById('closeShareBtn');
   const tocList = document.getElementById('tocList');
 
-  // --- Collapsible Reader Menu Toggle ---
-  function toggleMenu() {
-    mainToolbar.classList.toggle('open');
+  // --- Distraction-Free Controls Toggle ---
+  function toggleControls() {
+    const isOpen = mainToolbar.classList.contains('open');
+    if (isOpen) {
+      closeControls();
+    } else {
+      openControls();
+    }
   }
 
-  function closeMenu() {
+  function openControls() {
+    mainToolbar.classList.add('open');
+    navControls.classList.remove('hidden');
+  }
+
+  function closeControls() {
     mainToolbar.classList.remove('open');
+    navControls.classList.add('hidden');
   }
 
   menuToggleBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    toggleMenu();
+    toggleControls();
   });
 
   closeMenuBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    closeMenu();
+    closeControls();
   });
 
-  // Close menu if user clicks outside of it
+  // Close controls if user clicks outside of them
   document.addEventListener('click', (e) => {
-    if (!mainToolbar.contains(e.target) && e.target !== menuToggleBtn) {
-      closeMenu();
+    if (!mainToolbar.contains(e.target) && 
+        !navControls.contains(e.target) && 
+        e.target !== menuToggleBtn &&
+        !e.target.classList.contains('tap-zone')) {
+      closeControls();
     }
   });
 
@@ -179,7 +197,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // Populate Table of Contents
     tocList.innerHTML = '';
     
-    // Add Cover item to TOC
     const coverItem = document.createElement('li');
     coverItem.className = 'toc-item active';
     coverItem.innerHTML = `<span>Book Cover & Title</span> <span>Cover</span>`;
@@ -203,12 +220,15 @@ document.addEventListener('DOMContentLoaded', () => {
     for (let i = 0; i < totalPages; i++) {
       const dot = document.createElement('div');
       dot.className = i === 0 ? 'dot active' : 'dot';
-      dot.addEventListener('click', () => goToPage(i));
+      dot.addEventListener('click', (e) => { e.stopPropagation(); goToPage(i); });
       progressDots.appendChild(dot);
     }
 
     // Bind cover page button
-    document.getElementById('openBookBtn').addEventListener('click', () => goToPage(1));
+    document.getElementById('openBookBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      goToPage(1);
+    });
   }
 
   // --- Page Navigation Engine ---
@@ -216,7 +236,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (index < 0 || index >= totalPages) return;
 
     stopTTS();
-    closeMenu(); // Auto close menu on page turn
+    closeControls(); // Keep view 100% clean when turning pages
 
     const pages = document.querySelectorAll('.page');
     pages.forEach((p, idx) => {
@@ -259,6 +279,17 @@ document.addEventListener('DOMContentLoaded', () => {
       item.classList.toggle('active', idx === currentPageIndex);
     });
   }
+
+  // --- Side Tap Zones ---
+  tapLeft.addEventListener('click', (e) => {
+    e.stopPropagation();
+    goToPage(currentPageIndex - 1);
+  });
+
+  tapRight.addEventListener('click', (e) => {
+    e.stopPropagation();
+    goToPage(currentPageIndex + 1);
+  });
 
   // --- Theme Management ---
   function applyTheme(theme) {
@@ -373,7 +404,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- Modal Helpers ---
   function openModal(modal) {
-    closeMenu();
+    closeControls();
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
   }
@@ -412,7 +443,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (e.key === 'ArrowLeft') {
       goToPage(currentPageIndex - 1);
     } else if (e.key === 'Escape') {
-      closeMenu();
+      closeControls();
       closeModal(tocModal);
       closeModal(shareModal);
     }
@@ -448,8 +479,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  prevBtn.addEventListener('click', () => goToPage(currentPageIndex - 1));
-  nextBtn.addEventListener('click', () => goToPage(currentPageIndex + 1));
+  prevBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    goToPage(currentPageIndex - 1);
+  });
+
+  nextBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    goToPage(currentPageIndex + 1);
+  });
 
   // --- Initial Setup ---
   buildBookPages();
